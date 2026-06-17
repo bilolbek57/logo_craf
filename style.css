@@ -873,3 +873,23 @@ select, input, textarea { font-family: 'Inter', sans-serif; }
     margin-left: -20px;
   }
 }
+@media (max-width:450px){
+
+  *{
+    box-sizing:border-box;
+  }
+
+  html,
+  body{
+    width:100%;
+    overflow-x:hidden;
+  }
+
+  .container,
+  section,
+  div{
+    max-width:100%;
+  }
+
+
+}
