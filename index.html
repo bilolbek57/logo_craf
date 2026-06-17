@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogoCraft — Premium Logo Design Studio</title>
+  <meta name="description" content="Bespoke logo design for ambitious brands. Crafted with intention, precision, and lasting elegance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       MODALS
+  ══════════════════════════════════════════════ -->
+  <div id="modalSuccess" class="modal-overlay hidden">
+    <div class="modal-card animate-scale-in">
+      <div class="modal-icon modal-icon--success">
+        <svg width="36" height="36" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="section-eyebrow" style="justify-content:center;margin-bottom:.75rem">Order Confirmed</div>
+      <h3 class="modal-title">Your Order is On Its Way</h3>
+      <p class="modal-body">We received your logo brief and will reach out via Telegram within 24 hours to get started.</p>
+      <button class="btn-luxury" style="width:100%" onclick="closeModal('modalSuccess')">Close</button>
+    </div>
+  </div>
+
+  <div id="modalError" class="modal-overlay hidden">
+    <div class="modal-card animate-scale-in">
+      <div class="modal-icon modal-icon--error">
+        <svg width="36" height="36" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h3 class="modal-title">Something Went Wrong</h3>
+      <p class="modal-body" id="errorMsg">Please try again.</p>
+      <button class="btn-outline-luxury" style="width:100%" onclick="closeModal('modalError')">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════ -->
+  <header class="navbar glass" id="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-logo">
+        <span class="text-gold-gradient">Logo</span>Craft
+      </div>
+      <nav class="navbar-links" id="navLinks">
+        <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+        <a href="#order"   onclick="closeMobileMenu()">Order</a>
+        <a href="#packages" onclick="closeMobileMenu()">Packages</a>
+      </nav>
+      <button class="btn-luxury navbar-cta" onclick="scrollToSection('order')">Start Order</button>
+      <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════ -->
+  <section class="hero-bg hero-section" id="hero">
+    <div class="hero-inner reveal" id="heroReveal">
+      <div style="display:flex;justify-content:center;margin-bottom:1.5rem">
+        <span class="section-eyebrow">Premium Logo Design Studio</span>
+      </div>
+      <h1 class="hero-h1">
+        Create Logos That<br>
+        <span class="text-gold-gradient" style="font-style:italic">Define Brands</span>
+      </h1>
+      <p class="hero-sub">
+        Bespoke identity design for ambitious brands. Every logo is crafted with intention,
+        precision, and lasting elegance.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-luxury" style="font-size:1rem;padding:1rem 2rem" onclick="scrollToSection('order')">
+          Start Order
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="btn-outline-luxury" onclick="scrollToSection('gallery')">View Gallery</button>
+      </div>
+      <!-- Trust bar -->
+      <div class="hero-trust">
+        <div class="trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          500+ Logos Delivered
+        </div>
+        <div class="trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          100% Client Satisfaction
+        </div>
+        <div class="trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          48h Average Turnaround
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr-luxury" />
+
+  <!-- ══════════════════════════════════════════════
+       GALLERY
+  ══════════════════════════════════════════════ -->
+  <section id="gallery" class="section" style="background:hsl(var(--muted))">
+    <div class="container reveal" id="galleryReveal">
+      <div class="section-header">
+        <div class="section-eyebrow" style="justify-content:center">Our Portfolio</div>
+        <h2 class="section-title">Every Brand Has a Story</h2>
+        <p class="section-sub">Select the aesthetic that speaks to your vision.</p>
+        <div class="gold-divider" style="margin-top:1.5rem"></div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="gallery-filters" id="galleryFilters">
+        <button class="filter-btn active" data-style="Minimal"   onclick="setGallery(this)">Minimal</button>
+        <button class="filter-btn"        data-style="Luxury"    onclick="setGallery(this)">Luxury</button>
+        <button class="filter-btn"        data-style="Gaming"    onclick="setGallery(this)">Gaming</button>
+        <button class="filter-btn"        data-style="Tech"      onclick="setGallery(this)">Tech</button>
+        <button class="filter-btn"        data-style="Modern"    onclick="setGallery(this)">Modern</button>
+        <button class="filter-btn"        data-style="Signature" onclick="setGallery(this)">Signature</button>
+      </div>
+
+      <!-- Gallery cards rendered by JS -->
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <hr class="hr-luxury" />
+
+  <!-- ══════════════════════════════════════════════
+       ORDER FORM + LIVE PREVIEW
+  ══════════════════════════════════════════════ -->
+  <section id="order" class="section">
+    <div class="container reveal" id="orderReveal">
+      <div class="section-header">
+        <div class="section-eyebrow" style="justify-content:center">Custom Order</div>
+        <h2 class="section-title">Build Your Perfect Logo</h2>
+        <p class="section-sub">Tell us your vision — we'll craft something extraordinary.</p>
+        <div class="gold-divider" style="margin-top:1.5rem"></div>
+      </div>
+
+      <div class="order-layout">
+
+        <!-- ── FORM ── -->
+        <div class="order-form-col">
+
+          <!-- Your Details -->
+          <div class="form-section">
+            <div class="section-eyebrow" style="margin-bottom:1.25rem">Your Details</div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input class="input-luxury" id="fullName" type="text" placeholder="Alex Johnson"
+                  oninput="updatePreview();clearErr('fullName')" />
+                <p class="field-error hidden" id="err-fullName">Full name is required.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input class="input-luxury" id="email" type="email" placeholder="you@brand.com"
+                  oninput="clearErr('email')" />
+                <p class="field-error hidden" id="err-email">Enter a valid email.</p>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label">Telegram Username *</label>
+                <div style="position:relative">
+                  <span class="input-at-prefix">@</span>
+                  <input class="input-luxury" id="telegram" type="text" placeholder="yourhandle"
+                    style="padding-left:1.875rem" oninput="clearErr('telegram')" />
+                </div>
+                <p class="field-error hidden" id="err-telegram">Telegram username is required.</p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="hr-luxury" />
+
+          <!-- Brand Details -->
+          <div class="form-section">
+            <div class="section-eyebrow" style="margin-bottom:1.25rem">Brand Details</div>
+            <div class="form-group" style="margin-bottom:1rem">
+              <label class="form-label">Brand Name *</label>
+              <input class="input-luxury" id="brandName" type="text" placeholder="Acme Studio"
+                oninput="updatePreview();clearErr('brandName')" />
+              <p class="field-error hidden" id="err-brandName">Brand name is required.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tagline / Slogan <span style="color:hsl(var(--muted-foreground));font-weight:400">(Optional)</span></label>
+              <input class="input-luxury" id="slogan" type="text" placeholder="Innovation at every step"
+                oninput="updatePreview()" />
+            </div>
+          </div>
+
+          <hr class="hr-luxury" />
+
+          <!-- Design Preferences -->
+          <div class="form-section">
+            <div class="section-eyebrow" style="margin-bottom:1.25rem">Design Preferences</div>
+
+            <!-- Colors -->
+            <div class="form-group" style="margin-bottom:1.5rem">
+              <label class="form-label">Brand Colors <span style="color:hsl(var(--muted-foreground));font-weight:400">(Up to 3)</span></label>
+              <div class="color-row">
+                <input type="color" id="colorPicker" value="#C9A64A" class="color-picker-input" />
+                <button class="btn-outline-luxury" style="font-size:.8125rem;padding:.5rem 1.125rem" onclick="addColor()">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add
+                </button>
+                <div class="color-chips" id="colorChips"></div>
+              </div>
+            </div>
+
+            <!-- Style -->
+            <div class="form-group" style="margin-bottom:1.5rem">
+              <label class="form-label">Logo Style</label>
+              <div class="style-grid" id="styleGrid"></div>
+            </div>
+
+            <!-- Font -->
+            <div class="form-group" style="margin-bottom:1.5rem">
+              <label class="form-label">Typography Style</label>
+              <div class="font-grid" id="fontGrid"></div>
+            </div>
+
+            <!-- Category -->
+            <div class="form-group" style="margin-bottom:1.5rem">
+              <label class="form-label">Business Category</label>
+              <select class="input-luxury select-luxury" id="category" onchange="updateSummary()">
+                <option value="" disabled selected>Select your industry</option>
+                <option>Technology</option>
+                <option>Fashion &amp; Beauty</option>
+                <option>Food &amp; Beverage</option>
+                <option>Finance</option>
+                <option>Healthcare</option>
+                <option>Gaming</option>
+                <option>Real Estate</option>
+                <option>Education</option>
+                <option>Sports</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <!-- Image upload -->
+            <div class="form-group" style="margin-bottom:1.5rem">
+              <label class="form-label">Inspiration Image <span style="color:hsl(var(--muted-foreground));font-weight:400">(Optional)</span></label>
+              <div class="upload-zone" id="uploadZone"
+                onclick="document.getElementById('imgInput').click()"
+                ondragover="event.preventDefault()"
+                ondrop="handleImgDrop(event)">
+                <input type="file" id="imgInput" accept="image/*" class="hidden" onchange="handleImgUpload(this)" />
+                <div id="uploadPlaceholder">
+                  <svg width="32" height="32" fill="none" stroke="hsl(var(--muted-foreground))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <p>Click or drag to upload a reference image</p>
+                  <small>JPG, PNG, GIF — up to 10MB</small>
+                </div>
+                <div id="uploadPreview" class="hidden">
+                  <img id="previewImg" src="" alt="Inspiration" />
+                  <button class="remove-img-btn" onclick="removeImg(event)" title="Remove">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+              <label class="form-label">Additional Notes <span style="color:hsl(var(--muted-foreground));font-weight:400">(Optional)</span></label>
+              <textarea class="textarea-luxury" id="notes"
+                placeholder="Any specific symbols, feelings, or ideas you want to convey..."></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── LIVE PREVIEW ── -->
+        <div class="preview-col">
+          <div class="sticky-preview">
+
+            <!-- Preview panel -->
+            <div class="preview-panel">
+              <div class="preview-panel-header">
+                <span class="preview-label">Live Preview</span>
+                <span class="preview-style-badge hidden" id="previewStyleBadge"></span>
+              </div>
+              <div class="preview-canvas" id="previewCanvas">
+                <div class="preview-glow" id="previewGlow"></div>
+                <div class="preview-text-wrap" id="previewTextWrap">
+                  <div class="preview-brand placeholder" id="previewBrand">Brand Name</div>
+                  <div class="preview-slogan hidden" id="previewSlogan"></div>
+                </div>
+              </div>
+              <div class="preview-footer">
+                <span style="font-size:.75rem;color:hsl(var(--muted-foreground))">Palette</span>
+                <div class="preview-palette" id="previewPalette">
+                  <span style="font-size:.75rem;font-style:italic;color:hsl(var(--muted-foreground))">None selected</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary panel -->
+            <div class="preview-panel">
+              <div class="summary-header">Order Summary</div>
+              <div class="summary-rows">
+                <div class="summary-row"><span>Customer</span><span id="sum-name">—</span></div>
+                <div class="summary-row"><span>Category</span><span id="sum-category">—</span></div>
+                <div class="summary-row"><span>Style</span><span id="sum-style">—</span></div>
+                <div class="summary-row"><span>Font</span><span id="sum-font">—</span></div>
+                <div class="summary-row summary-row-total"><span>Package</span><span id="sum-package" style="color:var(--gold)">Premium</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /order-layout -->
+    </div>
+  </section>
+
+  <hr class="hr-luxury" />
+
+  <!-- ══════════════════════════════════════════════
+       PACKAGES
+  ══════════════════════════════════════════════ -->
+  <section id="packages" class="section" style="background:hsl(var(--muted))">
+    <div class="container reveal" id="pkgReveal">
+      <div class="section-header">
+        <div class="section-eyebrow" style="justify-content:center">Pricing</div>
+        <h2 class="section-title">Select Your Package</h2>
+        <p class="section-sub">Transparent pricing. No surprises. Just exceptional work.</p>
+        <div class="gold-divider" style="margin-top:1.5rem"></div>
+      </div>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+  </section>
+
+  <hr class="hr-luxury" />
+
+  <!-- ══════════════════════════════════════════════
+       SUBMIT
+  ══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="submit-center reveal">
+        <div class="section-eyebrow" style="justify-content:center;margin-bottom:1rem">Final Step</div>
+        <h2 class="section-title">Ready to Begin?</h2>
+        <p class="section-sub" style="margin-bottom:2.5rem">
+          Submit your brief and our design team will reach out within 24 hours.
+        </p>
+        <button class="btn-luxury" id="submitBtn" onclick="handleSubmit()"
+          style="font-size:1.0625rem;padding:1.125rem 3rem;min-width:240px">
+          <span id="submitBtnInner">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Order
+          </span>
+        </button>
+        <p style="font-size:.75rem;color:hsl(var(--muted-foreground));margin-top:1.25rem">
+          Your information is private and never shared with third parties.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container" style="text-align:center">
+      <div class="footer-logo"><span class="text-gold-gradient">Logo</span>Craft</div>
+      <p style="font-size:.9rem;color:hsl(var(--muted-foreground));margin-bottom:1rem">
+        Premium logo design for brands that mean something.
+      </p>
+      <div class="gold-divider" style="margin-bottom:1.5rem"></div>
+      <p style="font-size:.75rem;color:hsl(var(--muted-foreground))">
+        © <span id="year"></span> LogoCraft Studio. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
