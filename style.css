@@ -850,3 +850,26 @@ select, input, textarea { font-family: 'Inter', sans-serif; }
 @media (max-width: 540px) {
   .gallery-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 450px){
+
+  html,
+  body{
+    overflow-x: hidden;
+  }
+
+  .container{
+    width: 100%;
+    padding: 0 16px;
+    margin: 0 auto;
+  }
+
+  section{
+    width: 100%;
+  }
+  .font-grid{
+    font-size: 100;
+  }
+  .form-section{
+    margin-left: -20px;
+  }
+}
